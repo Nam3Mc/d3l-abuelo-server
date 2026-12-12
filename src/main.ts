@@ -19,6 +19,16 @@ async function bootstrap() {
 
   const configServer = app.get(ConfigService);
   const port = configServer.get<number>('PORT') ?? 3000;
+  const frontendUrl = configServer.getOrThrow<string>('FRONTEND_URL');
+
+  app.enableCors({
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+    origin: frontendUrl,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
+    allowedheaders: ['Content-Type', 'Authorization'],
+    credentials: true,
+  });
+
   await app.listen(port);
 
   console.log(`Server runing in Port ${port}`);
