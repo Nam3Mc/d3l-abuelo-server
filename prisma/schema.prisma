@@ -4,8 +4,8 @@
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
   moduleformat = "cjs"
 }
 
@@ -189,9 +189,11 @@ model Product {
   currency        String          @default("USD") @db.VarChar(3)
   active          Boolean         @default(true)
   published       Boolean         @default(false)
-  createdAt       DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt       DateTime        @updatedAt @map("updated_at") @db.Timestamptz(6)
 
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  images         ProductImage[]
   productions    Production[]
   stockMovements StockMovement[]
 
@@ -199,6 +201,28 @@ model Product {
   @@index([published])
   @@index([name])
   @@map("products")
+}
+
+model ProductImage {
+  id        String   @id @default(uuid()) @db.Uuid
+  productId String   @map("product_id") @db.Uuid
+  url       String   @db.VarChar(500)
+  publicId  String   @map("public_id") @db.VarChar(255) // Cloudinary public_id
+  alt       String?  @db.VarChar(255) // accesibilidad / SEO
+  position  Int      @default(0) // orden en galería
+  isPrimary Boolean  @default(false) @map("is_primary") // imagen principal
+  width     Int?
+  height    Int?
+  format    String?  @db.VarChar(10) // webp, jpg, png
+  bytes     Int?
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+  @@index([productId, isPrimary])
+  @@map("product_images")
 }
 
 // ─────────────────────────────────────────────────────────────

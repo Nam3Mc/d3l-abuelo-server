@@ -59,6 +59,7 @@ export const ModelName = {
   Production: 'Production',
   ProductionIngredient: 'ProductionIngredient',
   Product: 'Product',
+  ProductImage: 'ProductImage',
   User: 'User',
   StockMovement: 'StockMovement'
 } as const
@@ -184,6 +185,25 @@ export const ProductScalarFieldEnum = {
 } as const
 
 export type ProductScalarFieldEnum = (typeof ProductScalarFieldEnum)[keyof typeof ProductScalarFieldEnum]
+
+
+export const ProductImageScalarFieldEnum = {
+  id: 'id',
+  productId: 'productId',
+  url: 'url',
+  publicId: 'publicId',
+  alt: 'alt',
+  position: 'position',
+  isPrimary: 'isPrimary',
+  width: 'width',
+  height: 'height',
+  format: 'format',
+  bytes: 'bytes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProductImageScalarFieldEnum = (typeof ProductImageScalarFieldEnum)[keyof typeof ProductImageScalarFieldEnum]
 
 
 export const UserScalarFieldEnum = {

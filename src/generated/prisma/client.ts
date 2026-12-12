@@ -80,6 +80,11 @@ export type ProductionIngredient = Prisma.ProductionIngredientModel
  */
 export type Product = Prisma.ProductModel
 /**
+ * Model ProductImage
+ * 
+ */
+export type ProductImage = Prisma.ProductImageModel
+/**
  * Model User
  * 
  */
