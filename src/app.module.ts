@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import * as Joi from 'Joi';
+import { PrismaModule } from './prisma/prisma.module';
 
 @Module({
   imports: [
@@ -14,6 +15,7 @@ import * as Joi from 'Joi';
         DATABASE_URL: Joi.string().required(),
       }),
     }),
+    PrismaModule,
   ],
   controllers: [],
   providers: [],

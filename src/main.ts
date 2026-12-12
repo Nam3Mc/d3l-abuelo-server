@@ -5,7 +5,9 @@ import { ConfigService } from '@nestjs/config';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   const configServer = app.get(ConfigService);
-  const PORT = configServer.get<number>('PORT') ?? 3000;
-  await app.listen(PORT);
+  const port = configServer.get<number>('PORT') ?? 3000;
+  await app.listen(port);
+
+  console.log(`Server runing in Port ${port}`);
 }
 bootstrap();
